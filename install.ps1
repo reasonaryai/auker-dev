@@ -1,5 +1,5 @@
-# RAI installer — Windows PowerShell
-# Usage: irm https://raw.githubusercontent.com/reasonaryai/rai-code/main/install.ps1 | iex
+# Auker Dev installer — Windows PowerShell
+# Usage: irm https://raw.githubusercontent.com/reasonaryai/auker-dev/main/install.ps1 | iex
 
 param(
     [string]$Version = "",
@@ -116,7 +116,7 @@ function Write-StepFailure($errorRecord) {
     }
 }
 
-$REPO = "reasonaryai/rai-code"
+$REPO = "reasonaryai/auker-dev"
 $INSTALL_DIR = if ($env:RAI_INSTALL_DIR) { $env:RAI_INSTALL_DIR } else { "$env:LOCALAPPDATA\rai\bin" }
 
 # Release public key. It authenticates checksums.txt, so a tampered archive (or
@@ -164,13 +164,7 @@ if ($Help) {
 }
 
 Write-Host ""
-Write-Host "  ██████╗  █████╗ ██╗     ██████╗ ██████╗ ██████╗ ███████╗"
-Write-Host "  ██╔══██╗██╔══██╗██║    ██╔════╝██╔═══██╗██╔══██╗██╔════╝"
-Write-Host "  ██████╔╝███████║██║    ██║     ██║   ██║██║  ██║█████╗ "
-Write-Host "  ██╔══██╗██╔══██║██║    ██║     ██║   ██║██║  ██║██╔══╝"
-Write-Host "  ██║  ██║██║  ██║██║    ╚██████╗╚██████╔╝██████╔╝███████╗"
-Write-Host "  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═════╝ ╚═════╝╚══════╝ ╚══════╝"
-Write-Host "  Reasonary AI Code — AI-powered coding assistant"
+Write-Host "  Auker Dev — AI-powered coding assistant"
 Write-Host ""
 
 $arch = $env:PROCESSOR_ARCHITECTURE
@@ -260,7 +254,7 @@ try {
             $curHash = (Get-FileHash -LiteralPath $existing -Algorithm SHA256).Hash.ToLower()
             if ($receipt.Version -eq $Version.TrimStart('v') -and $receipt.Hash -eq $curHash) {
                 Write-Host "-> rai $Version is already installed in $INSTALL_DIR (nothing to do)."
-                Write-Host "   If RAI is open, restart it to use $Version."
+                Write-Host "   If Auker Dev is open, restart it to use $Version."
                 return
             }
         } catch { }
@@ -345,7 +339,7 @@ try {
     New-Item -ItemType Directory -Force -Path $INSTALL_DIR | Out-Null
     $target = "$INSTALL_DIR\rai.exe"
     $staged = "$INSTALL_DIR\rai.exe.new"
-    # RAI may be open, in any number of windows. Windows will not let a running
+    # Auker Dev may be open, in any number of windows. Windows will not let a running
     # exe be overwritten or deleted, but it does let it be renamed. So: move the
     # running file aside under a name nothing can occupy, rename the new file
     # into place, and leave the open windows running their renamed image. Nobody
@@ -380,20 +374,20 @@ try {
     if (-not $swapped) {
         Remove-Item -LiteralPath $staged -Force -ErrorAction SilentlyContinue
         # Renaming the file aside is impossible here (for example the folder is
-        # not writable), so closing RAI cannot be avoided: say exactly why.
+        # not writable), so closing Auker Dev cannot be avoided: say exactly why.
         $running = @(Get-Process -Name rai -ErrorAction SilentlyContinue)
         $hint = if ($running.Count -gt 0) { " $($running.Count) rai process(es) are running (PIDs: $(($running | ForEach-Object { $_.Id }) -join ', ')); close them and run this installer again." } else { " Check the permissions of $INSTALL_DIR, or choose another folder with `$env:RAI_INSTALL_DIR." }
         throw "could not replace $target : $lastError.$hint"
     }
     Remove-Item -LiteralPath $aside -Force -ErrorAction SilentlyContinue   # fails harmlessly while a window still runs it
-    # The receipt tells open RAI windows (and the auto-updater) that this release
+    # The receipt tells open Auker Dev windows (and the auto-updater) that this release
     # is already on disk, so they only suggest a restart and never re-download.
     try {
         $hash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLower()
         Set-Content -LiteralPath "$target.updated-version" -Value ('{"Version":"' + $Version.TrimStart('v') + '","Hash":"' + $hash + '"}') -NoNewline
     } catch { }
     if (Get-Process -Name rai -ErrorAction SilentlyContinue) {
-        Write-Host "  RAI is open in another window: it keeps running the old version. Restart it to use $Version."
+        Write-Host "  Auker Dev is open in another window: it keeps running the old version. Restart it to use $Version."
     }
 
     $Step = "reviewing optional dependencies"

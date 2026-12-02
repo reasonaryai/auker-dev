@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# RAI installer — Linux & macOS
-# Usage: curl -fsSL https://raw.githubusercontent.com/reasonaryai/rai-code/main/install.sh | bash
+# Auker Dev installer — Linux & macOS
+# Usage: curl -fsSL https://raw.githubusercontent.com/reasonaryai/auker-dev/main/install.sh | bash
 set -euo pipefail
 
-REPO="reasonaryai/rai-code"
+REPO="reasonaryai/auker-dev"
 INSTALL_DIR="${RAI_INSTALL_DIR:-$HOME/.local/bin}"
 VERSION_FILE="https://raw.githubusercontent.com/$REPO/main/VERSION"
 # Where release assets are downloaded from. Override only for local testing
@@ -56,13 +56,7 @@ while [ $# -gt 0 ]; do
 done
 
 echo ""
-echo "  ██████╗  █████╗ ██╗     ██████╗ ██████╗ ██████╗ ███████╗"
-echo "  ██╔══██╗██╔══██╗██║    ██╔════╝██╔═══██╗██╔══██╗██╔════╝"
-echo "  ██████╔╝███████║██║    ██║     ██║   ██║██║  ██║█████╗ "
-echo "  ██╔══██╗██╔══██║██║    ██║     ██║   ██║██║  ██║██╔══╝"
-echo "  ██║  ██║██║  ██║██║    ╚██████╗╚██████╔╝██████╔╝███████╗"
-echo "  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═════╝ ╚═════╝╚══════╝ ╚══════╝"
-echo "  Reasonary AI Code — AI-powered coding assistant"
+echo "  Auker Dev — AI-powered coding assistant"
 echo ""
 
 # Detect OS + arch -> target name
@@ -110,7 +104,7 @@ if [ -f "$INSTALL_DIR/rai" ] && [ -f "$RECEIPT" ]; then
     fi
     if grep -q "\"Version\":\"${VERSION#v}\"" "$RECEIPT" && grep -q "\"Hash\":\"$CUR_HASH\"" "$RECEIPT"; then
         echo "-> rai $VERSION is already installed in $INSTALL_DIR (nothing to do)."
-        echo "   If RAI is open, restart it to use $VERSION."
+        echo "   If Auker Dev is open, restart it to use $VERSION."
         exit 0
     fi
 fi
@@ -190,7 +184,7 @@ if [ "$(uname -s)" = "Darwin" ]; then
 fi
 mv -f "$STAGED" "$INSTALL_DIR/rai"
 
-# Receipt: open RAI sessions (and the auto-updater) learn this release is
+# Receipt: open Auker Dev sessions (and the auto-updater) learn this release is
 # already on disk and only suggest a restart instead of downloading it again.
 if command -v shasum >/dev/null 2>&1; then
     BIN_HASH=$(shasum -a 256 "$INSTALL_DIR/rai" | awk '{print $1}')

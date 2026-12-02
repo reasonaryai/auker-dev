@@ -1,11 +1,11 @@
-# RAI Code changelog
+# Auker Dev changelog
 
-Release notes for published RAI Code versions, newest first.
+Release notes for published Auker Dev versions, newest first.
 
 <!-- Release maintainers: this is the canonical, public-safe changelog. Add a
 published version as "## vX.Y.Z — YYYY-MM-DD", followed by Added, Improved,
 Fixed, or Breaking changes sections where applicable. Do not list unreleased
-work as shipped. The release sync copies this file to reasonaryai/rai-code, where
+work as shipped. The release sync copies this file to reasonaryai/auker-dev, where
 the documentation website reads it. Dates are GitHub publication dates in UTC. This changelog starts at v0.7.0;
 its initial notes were verified against the v0.7.0 source tag, because the
 original mirror release did not include detailed change notes. -->
@@ -41,8 +41,8 @@ original mirror release did not include detailed change notes. -->
 
 - **Auto permission mode.** The default **Accept edits** mode is now **Auto**: ordinary
   work (edits, builds, tests, linters, local git, installs inside the project, localhost
-  servers) runs without a question and RAI asks only when it detects a dangerous call:
-  deleting or writing outside the workspace, `.git` hooks, shell rc files and RAI config,
+  servers) runs without a question and Auker Dev asks only when it detects a dangerous call:
+  deleting or writing outside the workspace, `.git` hooks, shell rc files and Auker Dev config,
   credential reads, force pushes and other shared-history changes, publishing, privilege
   and disk commands, persistence, killing foreign processes, download-and-run, cloud
   metadata and private-network URLs, and commands whose effect cannot be seen. The
@@ -58,9 +58,9 @@ original mirror release did not include detailed change notes. -->
 
 - **Folder trust.** A folder's own config files (`rai.json`, `.rai.json`,
   `.rai/rai.json`, `.rai/mcp.json`, including ones in parent folders up to the git
-  root) can declare commands RAI would start: MCP stdio servers, plugin packages,
+  root) can declare commands Auker Dev would start: MCP stdio servers, plugin packages,
   hooks and custom LSP commands. They no longer run without your consent. The first
-  time you open a folder that declares any, RAI lists every command verbatim with the
+  time you open a folder that declares any, Auker Dev lists every command verbatim with the
   file it comes from and asks: Trust all, Choose each, Don't trust (continue without
   them) or Quit. The decision is stored in your user data directory, per folder and
   per command: editing or adding a command asks again, about that command only.
@@ -96,12 +96,12 @@ original mirror release did not include detailed change notes. -->
   once (**Allow for session** remembers it). `permissions.auto.known_commands` adds your own
   tools to the list. Formatters, editors and compressors have their file arguments checked as
   writes. See [docs/AUTO_MODE.md](docs/AUTO_MODE.md#known-programs).
-- **The code index no longer takes over your home folder, and indexes only your code.** Starting RAI in your home folder (or any folder whose data directory is the global `~/.rai`) used to index everything you own, store it next to your settings and keep a full second copy: gigabytes. The index now stays off there, and in any folder that is not a project (no `.git`, no build file such as `go.mod` or `package.json`), with one short note (`options.knowledge.index: lazy` opts in and indexes on demand), and databases of deleted workspaces are removed after 7 days. The index also used to walk the project's own `.rai` data folder (experiments, worktree copies) and count it as code, which could make it many times the size of the project; it now only reads your project's source files and never `.rai`, `.git`, the data directory, or anything your `.gitignore`/`.raiignore` hide. There is no default size cap: a large codebase is indexed completely (`options.knowledge.max_db_mb` is an opt-in limit, `options.knowledge.max_files` raises the 50000-file scan limit), and a scan that hits the file limit is shown as incomplete in `rai doctor` and the index status. `rai doctor` shows the index sizes and warns for a non-project workspace.
+- **The code index no longer takes over your home folder, and indexes only your code.** Starting Auker Dev in your home folder (or any folder whose data directory is the global `~/.rai`) used to index everything you own, store it next to your settings and keep a full second copy: gigabytes. The index now stays off there, and in any folder that is not a project (no `.git`, no build file such as `go.mod` or `package.json`), with one short note (`options.knowledge.index: lazy` opts in and indexes on demand), and databases of deleted workspaces are removed after 7 days. The index also used to walk the project's own `.rai` data folder (experiments, worktree copies) and count it as code, which could make it many times the size of the project; it now only reads your project's source files and never `.rai`, `.git`, the data directory, or anything your `.gitignore`/`.raiignore` hide. There is no default size cap: a large codebase is indexed completely (`options.knowledge.max_db_mb` is an opt-in limit, `options.knowledge.max_files` raises the 50000-file scan limit), and a scan that hits the file limit is shown as incomplete in `rai doctor` and the index status. `rai doctor` shows the index sizes and warns for a non-project workspace.
 - A project config can no longer set provider endpoints or credentials commands, or
   pre-approve tools, until the folder is trusted.
 
 **Heads-up for existing users:** the first time you open a folder that already has
-such commands, RAI asks once.
+such commands, Auker Dev asks once.
 
 - **Code mode is named Code again** (`C`; Ask is `A`). Only the name changes:
   Code mode still delegates to parallel sub-agents as before, and `--mode agentic`
@@ -177,12 +177,12 @@ such commands, RAI asks once.
   independent review and verification. Asking for a "design" or a "build" no longer
   makes a small task large.
 - **Fewer needless review and verify rounds.** A turn whose sub-agents changed
-  nothing in the workspace, or only touched files RAI or the toolchain maintain
+  nothing in the workspace, or only touched files Auker Dev or the toolchain maintain
   (`.gitignore` rules for rai.json, `go.sum`, caches), is no longer gated; a
   verify or review worker gets one pass and at most one resume per revision.
 - **Run time and tokens on every agents row**, formatted like the turn timer, and
   the main row keeps its time and tokens while a sub-agent is open.
-- **Updates work while RAI is open.** On Windows the running executable is
+- **Updates work while Auker Dev is open.** On Windows the running executable is
   renamed aside instead of overwritten; elsewhere the new file replaces it
   atomically. One source decides the latest version for manual, automatic and
   scripted installs, and development builds never update themselves.
@@ -223,7 +223,7 @@ such commands, RAI asks once.
 
 ### Privacy
 
-- The third-party usage telemetry was removed. Error reports to RAI stay off
+- The third-party usage telemetry was removed. Error reports to Auker Dev stay off
   unless `options.enable_error_reports` is set.
 
 ## v0.9.2 — 2026-11-12
@@ -322,7 +322,7 @@ such commands, RAI asks once.
 
 ### Changed
 
-- **The verification gate is `off` by default.** RAI no longer nudges a turn
+- **The verification gate is `off` by default.** Auker Dev no longer nudges a turn
   that changes files to run review and verification: the agent instructions still
   ask for them in code phases, but nothing at runtime pushes the agent. This also
   stops the Agentic Auker completion feedback from continuing a finished turn.
@@ -536,11 +536,11 @@ such commands, RAI asks once.
 ### Changed
 
 - Installers, `rai update`, and the public mirror now use
-  `reasonaryai/rai-code` instead of `wiiscale/rai-pub`. The `VERSION` pointer
+  `reasonaryai/auker-dev` instead of `wiiscale/rai-pub`. The `VERSION` pointer
   is written by one shared script, ignores prereleases, and only moves forward.
 - Generated workspace `rai.json` files for automatic LSP setup are added to
   `.gitignore`; existing tracked configurations are left unchanged.
-- Terminal branding uses the shared RAI Code icon across the banner, exit
+- Terminal branding uses the shared Auker Dev icon across the banner, exit
   screen, READMEs, and notifications; `rai -v` stays text-only.
 - When `image_fallback` is `auto` and the provider has no vision model, the
   existing text note is kept. Auker image input remains opt-in behind
@@ -582,22 +582,22 @@ such commands, RAI asks once.
 ### Breaking changes
 
 - `rai update` and the installers now read releases from
-  `reasonaryai/rai-code`. Installs that pinned the old `wiiscale/rai-pub`
+  `reasonaryai/auker-dev`. Installs that pinned the old `wiiscale/rai-pub`
   mirror should update through the new location; `VERSION` only moves forward,
   so re-syncing an older tag cannot roll it back.
 
 ## v0.7.0 — 2026-10-19
 
-This is the starting version for the RAI Code changelog.
+This is the starting version for the Auker Dev changelog.
 
 ### Added
 
 - Auker is available in the Reasonary AI model catalog, replacing its earlier coming-soon entry.
-- **Auker (Chat Completions)** runs through RAI's local agent loop and tools.
-- **Auker 1.0 (Responses)** uses the Reasonary Agent runtime, with server agent orchestration and local tool execution in RAI.
+- **Auker (Chat Completions)** runs through Auker Dev's local agent loop and tools.
+- **Auker 1.0 (Responses)** uses the Reasonary Agent runtime, with server agent orchestration and local tool execution in Auker Dev.
 
 ### Setup
 
-Model requests require a Reasonary AI model API key. Signing in to your RAI account and configuring model access are separate steps.
+Model requests require a Reasonary AI model API key. Signing in to your Auker Dev account and configuring model access are separate steps.
 
-[View release and downloads](https://github.com/reasonaryai/rai-code/releases/tag/v0.7.0)
+[View release and downloads](https://github.com/reasonaryai/auker-dev/releases/tag/v0.7.0)

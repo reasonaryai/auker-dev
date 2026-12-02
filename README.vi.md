@@ -1,23 +1,15 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/logo-rai-white.png">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-rai-dark.png">
-    <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="assets/logo-rai-animated-white.webp">
-    <source type="image/webp" srcset="assets/logo-rai-animated-dark.webp">
-    <img src="assets/logo-rai-animated.gif" alt="RAI Code" width="640">
-  </picture>
-</p>
+<h1 align="center">Auker Dev</h1>
 
 <p align="center">
   <a href="README.md">English</a> · <strong>Tiếng Việt</strong> · <a href="https://code.reasonary.ai/docs">Tài liệu</a>
 </p>
 
-**Reasonary AI Code** — trợ lý lập trình AI chạy trong terminal, có công cụ đọc, sửa và thực thi code.
+**Auker Dev** — trợ lý lập trình AI chạy trong terminal, có công cụ đọc, sửa và thực thi code.
 
-[![Phiên bản](https://img.shields.io/github/v/release/reasonaryai/rai-code?label=latest)](https://github.com/reasonaryai/rai-code/releases)
+[![Phiên bản](https://img.shields.io/github/v/release/reasonaryai/auker-dev?label=latest)](https://github.com/reasonaryai/auker-dev/releases)
 [![Giấy phép](https://img.shields.io/badge/license-Proprietary-blue)](LICENSE.md)
 
-RAI hỗ trợ nhiều nhà cung cấp model, duy trì ngữ cảnh theo phiên làm việc và tích hợp LSP để phân tích code.
+Auker Dev hỗ trợ nhiều nhà cung cấp model, duy trì ngữ cảnh theo phiên làm việc và tích hợp LSP để phân tích code.
 
 ## Tính năng
 
@@ -37,19 +29,19 @@ RAI hỗ trợ nhiều nhà cung cấp model, duy trì ngữ cảnh theo phiên 
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/reasonaryai/rai-code/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/reasonaryai/auker-dev/main/install.sh | bash
 ```
 
 ### Windows — PowerShell
 
 ```powershell
-irm https://raw.githubusercontent.com/reasonaryai/rai-code/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/reasonaryai/auker-dev/main/install.ps1 | iex
 ```
 
 ### Windows — CMD
 
 ```cmd
-powershell -c "irm https://raw.githubusercontent.com/reasonaryai/rai-code/main/install.ps1 | iex"
+powershell -c "irm https://raw.githubusercontent.com/reasonaryai/auker-dev/main/install.ps1 | iex"
 ```
 
 Script hỏi riêng có cài ripgrep cho tìm kiếm và browser runtime (Chromium,
@@ -63,7 +55,7 @@ Dùng `rai ripgrep path` để xem binary tìm kiếm đang dùng.
 
 ### Tải thủ công
 
-Tải binary phù hợp tại [GitHub Releases](https://github.com/reasonaryai/rai-code/releases).
+Tải binary phù hợp tại [GitHub Releases](https://github.com/reasonaryai/auker-dev/releases).
 Mỗi bản phát hành có checksum SHA256; script cài đặt tự kiểm tra checksum.
 
 ## Bắt đầu nhanh
@@ -78,18 +70,18 @@ rai
 rai run "Giải thích cấu trúc của project này"
 ```
 
-Lần đầu mở RAI, làm theo hướng dẫn thiết lập provider và model. Dùng **Alt+M** để mở lại bảng chọn model bất cứ lúc nào.
+Lần đầu mở Auker Dev, làm theo hướng dẫn thiết lập provider và model. Dùng **Alt+M** để mở lại bảng chọn model bất cứ lúc nào.
 
 ## Reasonary AI: Auker và API key
 
 **Tạo API key tại [Reasonary AI Keys](https://superagent.reasonary.ai/keys).**
-Đăng nhập tài khoản RAI và API key dùng cho model là hai phần riêng biệt: gọi Auker cần API key này.
+Đăng nhập tài khoản Auker Dev và API key dùng cho model là hai phần riêng biệt: gọi Auker cần API key này.
 
 Hai model trong catalog phân biệt hai API, dùng chung API key:
 
-| Model ID trong RAI | API | Vòng lặp agent |
+| Model ID trong Auker Dev | API | Vòng lặp agent |
 |---|---|---|
-| `auker` | Chat Completions | Vòng lặp tools local và các mode chuẩn của RAI |
+| `auker` | Chat Completions | Vòng lặp tools local và các mode chuẩn của Auker Dev |
 | `auker-1.0` | Responses | Mode Reasonary Agent (RA), có hoạt động sub-agent trên server |
 
 Với Chat Completions, alias `auker` được ánh xạ sang model ID `auker-1.0` khi gửi tới API.
@@ -98,8 +90,8 @@ Với Chat Completions, alias `auker` được ánh xạ sang model ID `auker-1.
 
 1. Chạy `rai` và đăng nhập tài khoản nếu được yêu cầu.
 2. Trong bảng chọn model, chọn **Reasonary AI → Auker 1.0**. Reasonary AI nằm đầu danh sách, kèm URL tạo key ngay dưới tên provider. Sau này có thể mở lại bằng **Alt+M** hoặc lệnh chọn model trong command palette.
-3. Nếu chưa có API key, RAI tự mở [trang tạo key](https://superagent.reasonary.ai/keys) trong trình duyệt. Đăng nhập trên website, tạo key và sao chép.
-4. Quay lại RAI, dán key vào ô nhập có che ký tự. Nhấn **Enter** để kiểm tra key, rồi nhấn **Enter** lần nữa để lưu và chọn model. Nếu trình duyệt không mở được, mở thủ công URL hiển thị trong bảng nhập key.
+3. Nếu chưa có API key, Auker Dev tự mở [trang tạo key](https://superagent.reasonary.ai/keys) trong trình duyệt. Đăng nhập trên website, tạo key và sao chép.
+4. Quay lại Auker Dev, dán key vào ô nhập có che ký tự. Nhấn **Enter** để kiểm tra key, rồi nhấn **Enter** lần nữa để lưu và chọn model. Nếu trình duyệt không mở được, mở thủ công URL hiển thị trong bảng nhập key.
 
 Key được lưu qua cấu hình toàn cục như các provider dùng API key khác và được dùng lại ở những lần mở sau.
 Chọn `auker-1.0` sẽ kích hoạt và khóa mode **Reasonary Agent (RA)**. Muốn dùng mode khác, hãy chọn model hỗ trợ mode đó.
@@ -107,19 +99,19 @@ Chọn `auker-1.0` sẽ kích hoạt và khóa mode **Reasonary Agent (RA)**. Mu
 ### Chạy headless command
 
 Tạo key trên [trang Keys](https://superagent.reasonary.ai/keys), sau đó chạy trong thư mục project.
-Cả UI và headless đều yêu cầu đăng nhập tài khoản RAI trước bằng `rai login`.
+Cả UI và headless đều yêu cầu đăng nhập tài khoản Auker Dev trước bằng `rai login`.
 `REASONARY_AI_API_KEY` chỉ xác thực các request đến API model, không thay thế
-đăng nhập RAI. Môi trường CI cần được thiết lập credential đăng nhập RAI hợp lệ.
+đăng nhập Auker Dev. Môi trường CI cần được thiết lập credential đăng nhập Auker Dev hợp lệ.
 
 ```bash
-# Đăng nhập tài khoản RAI trước (bắt buộc cho cả UI và headless)
+# Đăng nhập tài khoản Auker Dev trước (bắt buộc cho cả UI và headless)
 rai login
 
 # Bash / Zsh: chỉ truyền key cho lệnh này
 REASONARY_AI_API_KEY='YOUR_API_KEY' rai run --model auker-1.0 \
   "Kiểm tra project, sửa các test đang fail và xác minh thay đổi."
 
-# Chat Completions với vòng lặp agent chuẩn của RAI
+# Chat Completions với vòng lặp agent chuẩn của Auker Dev
 REASONARY_AI_API_KEY='YOUR_API_KEY' rai run --model auker \
   "Kiểm tra project, sửa các test đang fail và xác minh thay đổi."
 
@@ -133,7 +125,7 @@ rai run --model auker-1.0 "Review project này mà không sửa file."
 ```
 
 Nếu nhiều provider có cùng model ID, dùng `rai/auker-1.0` để chỉ rõ provider.
-Cú pháp `KEY=value && rai run ...` không export biến mới cho tiến trình RAI; hãy dùng cách đặt biến ngay trước lệnh hoặc `export` như trên.
+Cú pháp `KEY=value && rai run ...` không export biến mới cho tiến trình Auker Dev; hãy dùng cách đặt biến ngay trước lệnh hoặc `export` như trên.
 Biến cũ `REASONARY_API_KEY` thuộc chat proxy trước đây, không phải key cho Responses API.
 
 ```powershell
@@ -163,12 +155,12 @@ Chọn provider rồi dán API key trong giao diện hoặc đặt biến môi t
 | Google Gemini | `GEMINI_API_KEY` |
 | OpenRouter | `OPENROUTER_API_KEY` |
 
-Endpoint ngoài danh mục có thể khai báo trong phần [provider tùy chỉnh](#custom-providers). RAI cũng hỗ trợ [model local](#local-models).
+Endpoint ngoài danh mục có thể khai báo trong phần [provider tùy chỉnh](#custom-providers). Auker Dev cũng hỗ trợ [model local](#local-models).
 Tính năng có thể dùng phụ thuộc khả năng thực tế của model; có mặt trong danh mục không đồng nghĩa hỗ trợ mọi tính năng API.
 
 ## Agent Runner: chạy không tương tác
 
-`rai run` phù hợp với CI/CD, script và super-agent gọi RAI như một công cụ.
+`rai run` phù hợp với CI/CD, script và super-agent gọi Auker Dev như một công cụ.
 Trong chế độ này, quyền thực thi được tự động phê duyệt và công cụ chỉ dành cho tương tác, như hỏi người dùng, bị tắt.
 
 ### Gửi yêu cầu và đọc stdin
@@ -197,7 +189,7 @@ rai run --model "$MODEL_ID" --small-model "$SMALL_MODEL_ID" \
   "Refactor module này và kiểm tra lại"
 ```
 
-`--small-model` chọn model nhỏ dùng cho các tác vụ phụ mà RAI định tuyến tới model đó.
+`--small-model` chọn model nhỏ dùng cho các tác vụ phụ mà Auker Dev định tuyến tới model đó.
 
 ### Điều chỉnh reasoning
 
@@ -207,7 +199,7 @@ rai run --reasoning none "Trả lời câu hỏi đơn giản này"
 rai run --reasoning on "Giải bài toán này từng bước"
 ```
 
-RAI điều chỉnh mức effort về mức gần nhất mà model hỗ trợ. Ví dụ, yêu cầu `low` với model chỉ có `[high, max]` sẽ dùng `high` và báo lại trong kết quả.
+Auker Dev điều chỉnh mức effort về mức gần nhất mà model hỗ trợ. Ví dụ, yêu cầu `low` với model chỉ có `[high, max]` sẽ dùng `high` và báo lại trong kết quả.
 Yêu cầu không tương thích, như bật thinking cho model chỉ nhận effort hoặc reasoning cho model không hỗ trợ, sẽ trả lỗi rõ ràng.
 Trong giao diện, **Ctrl+E** chuyển mức effort hoặc bật/tắt thinking tùy model.
 
@@ -301,7 +293,7 @@ Có thể cấu hình trong `rai.json`:
 
 ## Cấu hình
 
-RAI có thể chạy mà không cần tạo file cấu hình. Khi cần tùy chỉnh, dùng JSON.
+Auker Dev có thể chạy mà không cần tạo file cấu hình. Khi cần tùy chỉnh, dùng JSON.
 Thứ tự ưu tiên file, từ cao xuống thấp:
 
 1. `.rai.json` trong project.
@@ -313,9 +305,9 @@ Dùng `RAI_GLOBAL_CONFIG` và `RAI_GLOBAL_DATA` để đổi vị trí tương �
 
 ### Instruction toàn cục
 
-RAI tự đưa vào ngữ cảnh hai file dùng chung giữa các project:
+Auker Dev tự đưa vào ngữ cảnh hai file dùng chung giữa các project:
 
-- `~/.rai/RAI.md`: quy tắc riêng cho RAI.
+- `~/.rai/RAI.md`: quy tắc riêng cho Auker Dev.
 - `~/.rai/AGENTS.md`: instruction dùng chung với các công cụ lập trình khác.
 
 Tùy chỉnh đường dẫn:
@@ -330,7 +322,7 @@ Tùy chỉnh đường dẫn:
 
 ### Bỏ qua file, tắt công cụ hoặc skill
 
-RAI mặc định tôn trọng `.gitignore`. Tạo `.raiignore` với cùng cú pháp để bỏ qua thêm các file khi lấy ngữ cảnh.
+Auker Dev mặc định tôn trọng `.gitignore`. Tạo `.raiignore` với cùng cú pháp để bỏ qua thêm các file khi lấy ngữ cảnh.
 
 ```json
 {
@@ -359,11 +351,11 @@ LSP cung cấp chẩn đoán lỗi, tham chiếu và gợi ý code:
 }
 ```
 
-RAI tự tìm LSP theo dấu hiệu ở thư mục gốc project, ví dụ `go.mod` cho gopls và `Cargo.toml` cho rust-analyzer.
+Auker Dev tự tìm LSP theo dấu hiệu ở thư mục gốc project, ví dụ `go.mod` cho gopls và `Cargo.toml` cho rust-analyzer.
 
 ## MCP Servers
 
-RAI hỗ trợ Model Context Protocol qua `stdio`, `http` và `sse`.
+Auker Dev hỗ trợ Model Context Protocol qua `stdio`, `http` và `sse`.
 Các trường `command`, `args`, `env`, `headers`, `url` hỗ trợ mở rộng biến theo cú pháp shell: `$VAR`, `${VAR:-default}`, `$(command)`.
 
 ```json
@@ -391,7 +383,7 @@ Các trường `command`, `args`, `env`, `headers`, `url` hỗ trợ mở rộng
 }
 ```
 
-`rai.json` là cấu hình đáng tin cậy: `$(...)` được thực thi khi tải cấu hình với quyền của shell. Hãy kiểm tra cấu hình của thư mục trước khi chạy RAI trong đó.
+`rai.json` là cấu hình đáng tin cậy: `$(...)` được thực thi khi tải cấu hình với quyền của shell. Hãy kiểm tra cấu hình của thư mục trước khi chạy Auker Dev trong đó.
 
 ## Hooks
 
@@ -408,7 +400,7 @@ Hooks chạy lệnh shell trước khi công cụ thực thi. Khai báo trong `r
 
 ## Agent Skills
 
-RAI hỗ trợ chuẩn mở [Agent Skills](https://agentskills.io). Mỗi skill là một thư mục có file `SKILL.md`.
+Auker Dev hỗ trợ chuẩn mở [Agent Skills](https://agentskills.io). Mỗi skill là một thư mục có file `SKILL.md`.
 
 ```bash
 # Skills toàn cục
@@ -523,7 +515,7 @@ Chỉ khai báo capability như reasoning hoặc đính kèm ảnh nếu model t
 
 ### Model local
 
-RAI tự phát hiện model từ Ollama, llama.cpp, LM Studio, LiteLLM và OMLX.
+Auker Dev tự phát hiện model từ Ollama, llama.cpp, LM Studio, LiteLLM và OMLX.
 Ví dụ cấu hình Ollama:
 
 ```json
@@ -539,7 +531,7 @@ Ví dụ cấu hình Ollama:
 
 ## Cập nhật danh mục provider
 
-Mặc định RAI cập nhật danh mục provider/model từ [models.dev](https://models.dev).
+Mặc định Auker Dev cập nhật danh mục provider/model từ [models.dev](https://models.dev).
 Tắt cập nhật tự động bằng cấu hình:
 
 ```json
@@ -558,8 +550,8 @@ File JSON tùy chỉnh phải theo định dạng tương thích models.dev.
 
 ## Quyền riêng tư
 
-RAI không gửi metrics hay dữ liệu phân tích tới bên thứ ba. Lưu lượng mạng chỉ
-đi tới nhà cung cấp mô hình bạn cấu hình, dịch vụ của RAI (đăng nhập, danh mục
+Auker Dev không gửi metrics hay dữ liệu phân tích tới bên thứ ba. Lưu lượng mạng chỉ
+đi tới nhà cung cấp mô hình bạn cấu hình, dịch vụ của Auker Dev (đăng nhập, danh mục
 mô hình, kiểm tra cập nhật) và các MCP server, LSP, công cụ web bạn bật. Prompt
 và nội dung trả lời chỉ gửi tới nhà cung cấp mô hình bạn chọn.
 
@@ -583,9 +575,9 @@ rai completion fish | source
 rai completion powershell | Out-String | Invoke-Expression
 ```
 
-## Ghi nhận RAI trong commit và PR
+## Ghi nhận Auker Dev trong commit và PR
 
-Mặc định RAI thêm thông tin ghi nhận vào commit Git và PR. Tùy chỉnh bằng:
+Mặc định Auker Dev thêm thông tin ghi nhận vào commit Git và PR. Tùy chỉnh bằng:
 
 ```json
 {
