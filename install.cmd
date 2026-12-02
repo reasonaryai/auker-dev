@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "PS_URL=https://raw.githubusercontent.com/reasonaryai/rai-code/main/install.ps1"
+set "PS_URL=https://raw.githubusercontent.com/reasonaryai/auker-dev/main/install.ps1"
 if not defined LOCALAPPDATA set "LOCALAPPDATA=%USERPROFILE%\AppData\Local"
 if not defined TEMP set "TEMP=%LOCALAPPDATA%\Temp"
 if not exist "%TEMP%\" mkdir "%TEMP%" 2>nul
