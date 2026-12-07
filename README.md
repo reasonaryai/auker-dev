@@ -1,23 +1,20 @@
-<p align="center">
+<h1 align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/logo-rai-white.png">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-rai-dark.png">
-    <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="assets/logo-rai-animated-white.webp">
-    <source type="image/webp" srcset="assets/logo-rai-animated-dark.webp">
-    <img src="assets/logo-rai-animated.gif" alt="RAI Code" width="640">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-auker-white.png">
+    <img src="assets/logo-auker-dark.png" alt="Auker Dev" width="420">
   </picture>
-</p>
+</h1>
 
 <p align="center">
   <strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a> · <a href="https://code.reasonary.ai/docs">Docs</a>
 </p>
 
-**Reasonary AI Code** — a terminal-based AI coding agent with full tool access.
+**Auker Dev** — a terminal-based AI coding agent with full tool access.
 
-[![Release](https://img.shields.io/github/v/release/reasonaryai/rai-code?label=latest)](https://github.com/reasonaryai/rai-code/releases)
+[![Release](https://img.shields.io/github/v/release/reasonaryai/auker-dev?label=latest)](https://github.com/reasonaryai/auker-dev/releases)
 [![License](https://img.shields.io/badge/license-Proprietary-blue)](LICENSE.md)
 
-RAI is an AI coding assistant that runs in your terminal. It connects to LLMs and gives them tools to read, write, and execute code — supporting multiple providers and integrating with LSPs for code intelligence.
+Auker Dev is an AI coding assistant that runs in your terminal. It connects to LLMs and gives them tools to read, write, and execute code — supporting multiple providers and integrating with LSPs for code intelligence.
 
 ---
 
@@ -26,10 +23,10 @@ RAI is an AI coding assistant that runs in your terminal. It connects to LLMs an
 - **Multi-Model** — choose from a wide range of LLMs or add your own via OpenAI- or Anthropic-compatible APIs
 - **Flexible** — switch LLMs mid-session while preserving context
 - **Session-Based** — maintain multiple work sessions and contexts per project
-- **LSP-Enhanced** — RAI uses LSPs for additional context, just like you do
+- **LSP-Enhanced** — Auker Dev uses LSPs for additional context, just like you do
 - **Extensible** — add capabilities via MCPs (`http`, `stdio`, and `sse`), agent skills, hooks, and custom commands
-- **Background Terminals** — builds/tests run while the agent continues independent work. Use `/bt` to view running jobs and output; `/stop` stops only this session’s background jobs. Chat runtimes receive completion observations automatically; Reasonary Responses uses explicit job reads.
-- **Headless Runner** — run RAI non-interactively for CI/CD, super-agents, and scripted workflows
+- **Background Terminals** — builds/tests run while the agent continues independent work. Use `/jobs` to view running jobs and output; `/stop` stops only this session’s background jobs. Chat runtimes receive completion observations automatically; Reasonary Responses uses explicit job reads.
+- **Headless Runner** — run Auker Dev non-interactively for CI/CD, super-agents, and scripted workflows
 - **Reasoning Control** — steer effort levels or thinking with one key (`ctrl+e`) or one CLI flag (`--reasoning`), with automatic clamping to each model's capabilities
 - **Cost-Aware Output** — every headless run reports token usage and estimated USD cost in its result
 - **Cross-Platform** — macOS, Linux, Windows (PowerShell & WSL), FreeBSD, OpenBSD, NetBSD
@@ -41,35 +38,35 @@ RAI is an AI coding assistant that runs in your terminal. It connects to LLMs an
 ### Via curl (macOS / Linux)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/reasonaryai/rai-code/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/reasonaryai/auker-dev/main/install.sh | bash
 ```
 
 ### Via PowerShell (Windows)
 
 ```powershell
-irm https://raw.githubusercontent.com/reasonaryai/rai-code/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/reasonaryai/auker-dev/main/install.ps1 | iex
 ```
 
 ### Via CMD (Windows)
 
 ```cmd
-powershell -c "irm https://raw.githubusercontent.com/reasonaryai/rai-code/main/install.ps1 | iex"
+powershell -c "irm https://raw.githubusercontent.com/reasonaryai/auker-dev/main/install.ps1 | iex"
 ```
 
 The installers ask separately whether to install ripgrep for search and the
 browser testing bundle, listing every managed component and its pinned version.
 Choose Yes, No, or Install later (the default). No suppresses automatic prompts;
 Install later asks in the TUI when a tool needs the missing dependency.
-Unattended runs never download missing runtimes without explicit approval. Install them later with `rai ripgrep install` and
-`rai browser install`. For scripted setup, use `--with-runtimes` or
+Unattended runs never download missing runtimes without explicit approval. Install them later with `auker ripgrep install` and
+`auker browser install`. For scripted setup, use `--with-runtimes` or
 `--without-runtimes` with `install.sh`, or `-WithRuntimes` / `-WithoutRuntimes`
-with `install.ps1`. Use `rai ripgrep path` to inspect the search executable.
+with `install.ps1`. Use `auker ripgrep path` to inspect the search executable.
 
-Update later with `rai update` (`rai update --check` only reports whether a newer release exists). RAI can stay open while it updates; restart it to use the new version.
+Update later with `auker update` (`auker update --check` only reports whether a newer release exists). Auker Dev can stay open while it updates; restart it to use the new version.
 
 ### Manual download
 
-Pre-built binaries for all platforms: [GitHub Releases](https://github.com/reasonaryai/rai-code/releases)
+Pre-built binaries for all platforms: [GitHub Releases](https://github.com/reasonaryai/auker-dev/releases)
 
 SHA256 checksums are included with every release. Installer scripts automatically verify the checksum.
 
@@ -79,79 +76,79 @@ SHA256 checksums are included with every release. Installer scripts automaticall
 
 ```bash
 # Start interactive session
-rai
+auker
 
 # One-shot prompt (non-interactive)
-rai run "Explain this codebase to me"
+auker run "Explain this codebase to me"
 ```
 
-On first run, RAI walks you through provider setup. Press <kbd>alt+m</kbd> at any time to open the model picker, choose your provider, and paste your API key.
+On first run, Auker Dev walks you through provider setup. Press <kbd>alt+m</kbd> at any time to open the model picker, choose your provider, and paste your API key.
 
 ---
 
 ## Reasonary AI: Auker and API keys
 
-Create an API key at [Reasonary AI keys](https://superagent.reasonary.ai/keys)
-to use Auker. Your RAI account login is separate: **model requests require this
+Create an API key at [Reasonary AI keys](https://auker.reasonary.ai/keys)
+to use Auker. Your Auker Dev account login is separate: **model requests require this
 API key**.
 
 Two catalog entries distinguish the APIs (both use the same API key):
 
-| RAI model ID | API | Agent loop |
+| Auker Dev model ID | API | Agent loop |
 |---|---|---|
-| `auker` | Chat Completions | RAI's standard local agent loop and modes |
+| `auker` | Chat Completions | Auker Dev's standard local agent loop and modes |
 | `auker-1.0` | Responses | Reasonary Agent (RA), with server sub-agent activity |
 
-For Chat Completions, RAI maps the local alias `auker` to the API's model ID `auker-1.0`.
+For Chat Completions, Auker Dev maps the local alias `auker` to the API's model ID `auker-1.0`.
 
 ### Interactive setup
 
-1. Start `rai` and complete the account sign-in if prompted.
+1. Start `auker` and complete the account sign-in if prompted.
 2. On first launch, choose **Reasonary AI → Auker 1.0** in the model panel.
    Reasonary AI appears first, with its create-key URL directly below the provider name.
    Later, open this panel with **Alt+M** (or the model command in the palette).
-3. If no API key is configured, RAI opens
-   [Create API keys](https://superagent.reasonary.ai/keys) in your browser.
+3. If no API key is configured, Auker Dev opens
+   [Create API keys](https://auker.reasonary.ai/keys) in your browser.
    Sign in on that website, create a key, and copy it.
-4. Return to RAI, paste the key into the masked API-key field, and press Enter
+4. Return to Auker Dev, paste the key into the masked API-key field, and press Enter
    to validate it. Press Enter again to save the key and select the model.
    If the browser did not open, use the URL shown in the panel.
 
 The key is saved through the same global configuration flow as other API-key
 providers. Subsequent launches reuse it. Selecting `auker-1.0` activates
-**Reasonary Agent (RA)** mode. To use another mode, select a model that supports it.
+**Reasonary Agent (RA)** mode in place of Auto; `Shift+Tab` and `/modes` switch between RA and Plan.
 
 ### Headless commands
 
-Create a key on the same [keys page](https://superagent.reasonary.ai/keys),
-then sign in to your RAI account with `rai login` before running these commands
+Create a key on the same [keys page](https://auker.reasonary.ai/keys),
+then sign in to your Auker Dev account with `auker login` before running these commands
 from the project directory. Both interactive and headless use require account
 sign-in; `REASONARY_AI_API_KEY` authenticates model API requests and does not
-replace RAI login. CI must have a valid RAI sign-in credential provisioned.
+replace Auker Dev login. CI must have a valid Auker Dev sign-in credential provisioned.
 
 ```bash
-# Sign in to your RAI account first (required for UI and headless).
-rai login
+# Sign in to your Auker Dev account first (required for UI and headless).
+auker login
 
 # Bash / Zsh: supply the key to this command only.
-REASONARY_AI_API_KEY='YOUR_API_KEY' rai run --model auker-1.0 \
+REASONARY_AI_API_KEY='YOUR_API_KEY' auker run --model auker-1.0 \
   "Inspect this project, fix the failing tests, and verify the changes."
 
-# Chat Completions with the standard RAI agent loop.
-REASONARY_AI_API_KEY='YOUR_API_KEY' rai run --model auker \
+# Chat Completions with the standard Auker Dev agent loop.
+REASONARY_AI_API_KEY='YOUR_API_KEY' auker run --model auker \
   "Inspect this project, fix the failing tests, and verify the changes."
 
 # JSONL streaming output for benchmark collection.
-REASONARY_AI_API_KEY='YOUR_API_KEY' rai run --model auker-1.0 \
+REASONARY_AI_API_KEY='YOUR_API_KEY' auker run --model auker-1.0 \
   --output-format json "Explain this project's architecture." > result.jsonl
 
 # Or export once for several runs.
 export REASONARY_AI_API_KEY='YOUR_API_KEY'
-rai run --model auker-1.0 "Review this project without modifying files."
+auker run --model auker-1.0 "Review this project without modifying files."
 ```
 
-Use `rai/auker-1.0` if another configured provider has the same model ID.
-`KEY=value && rai run ...` does not export a new shell variable to RAI;
+Use `auker/auker-1.0` if another configured provider has the same model ID.
+`KEY=value && auker run ...` does not export a new shell variable to Auker Dev;
 use the inline assignment or `export` form above. The old
 `REASONARY_API_KEY` variable belongs to the legacy chat proxy and is not the
 Responses API credential.
@@ -159,11 +156,11 @@ Responses API credential.
 ```powershell
 # PowerShell
 $env:REASONARY_AI_API_KEY = 'YOUR_API_KEY'
-rai run --model auker-1.0 --output-format json "Explain this project."
+auker run --model auker-1.0 --output-format json "Explain this project."
 ```
 
-Headless runs use RAI's normal automatic permission approval. With
-`RAI_CLIENT_SERVER=1`, provide the key to the **`rai serve` process** as well:
+Headless runs use Auker Dev's normal automatic permission approval. With
+`AUKER_CLIENT_SERVER=1`, provide the key to the **`auker serve` process** as well:
 that process makes model requests. Invalid or revoked keys are rejected by the
 API; account login does not replace them.
 
@@ -175,7 +172,7 @@ and worker model details are displayed only when the API supplies them.
 
 ## Other providers and API keys
 
-RAI's provider and model catalog updates from [models.dev](https://models.dev).
+Auker Dev's provider and model catalog updates from [models.dev](https://models.dev).
 Open the model picker with **Alt+M** to see the providers and models available
 in your installed version. The examples below are **not an exhaustive list**
 of supported providers; catalog availability and model capabilities vary.
@@ -192,46 +189,46 @@ variable documented by that provider. Common examples:
 
 For endpoints outside the catalog, see [Custom Providers](#custom-providers).
 [Local models](#local-models) are also supported. Model capabilities determine
-which RAI features are available; a catalog entry does not imply support for
+which Auker Dev features are available; a catalog entry does not imply support for
 every API feature.
 
 ## Agent Runner (Headless / Non-Interactive)
 
-RAI can run headlessly — perfect for super-agents, CI/CD pipelines, and scripted workflows. In headless mode, all permissions are automatically approved and interactive-only tools are disabled.
+Auker Dev can run headlessly — perfect for super-agents, CI/CD pipelines, and scripted workflows. In headless mode, all permissions are automatically approved and interactive-only tools are disabled.
 
-### `rai run` — Single prompt
+### `auker run` — Single prompt
 
 ```bash
 # Basic prompt
-rai run "Fix the lint errors in this project"
+auker run "Fix the lint errors in this project"
 
 # Pipe input from stdin
-curl https://code.reasonary.ai | rai run "Summarize this website"
+curl https://code.reasonary.ai | auker run "Summarize this website"
 
 # Read from a file
-rai run "What is this code doing?" < code.go
+auker run "What is this code doing?" < code.go
 
 # Redirect output to a file
-rai run "Generate a README" > README.md
+auker run "Generate a README" > README.md
 
 # Run in quiet mode (no spinner)
-rai run --quiet "Generate test stubs for all packages"
+auker run --quiet "Generate test stubs for all packages"
 
 # Run in verbose mode (show internal logs)
-rai run --verbose "Debug the failing integration test"
+auker run --verbose "Debug the failing integration test"
 ```
 
 ### Model selection
 
 ```bash
 # Use a specific large model
-rai run --model "Claude Opus 4.1" "Design the architecture"
+auker run --model "Claude Opus 4.1" "Design the architecture"
 
 # Use a specific small model (for tool-to-agent routing)
-rai run --small-model "Claude Haiku 4.1" "Review this diff"
+auker run --small-model "Claude Haiku 4.1" "Review this diff"
 
 # Override both
-rai run --model "gpt-5.2" --small-model "gpt-oss-120b" "Refactor this module"
+auker run --model "gpt-5.2" --small-model "gpt-oss-120b" "Refactor this module"
 ```
 
 ### Reasoning control
@@ -240,13 +237,13 @@ Super-agents can steer the model's reasoning with one flag — an effort level o
 
 ```bash
 # Request an effort level (clamped to the model's supported levels)
-rai run --reasoning high "Design the architecture"
+auker run --reasoning high "Design the architecture"
 
 # Disable reasoning
-rai run --reasoning none "Quick factual question"
+auker run --reasoning none "Quick factual question"
 
 # Toggle thinking on/off (models without effort levels)
-rai run --reasoning on "Solve this step by step"
+auker run --reasoning on "Solve this step by step"
 ```
 
 Effort requests are **clamped** to the closest supported level of the actual
@@ -265,10 +262,10 @@ For super-agents and CI/CD, use `--output-format json` for JSONL streaming:
 
 ```bash
 # JSONL streaming (one JSON object per line)
-rai run --output-format json "Explain the architecture"
+auker run --output-format json "Explain the architecture"
 
 # Pipe to file for later processing
-rai run --output-format json "Generate tests" > result.jsonl
+auker run --output-format json "Generate tests" > result.jsonl
 ```
 
 Each line is a standalone JSON object:
@@ -308,10 +305,10 @@ Override any config value at runtime via `--settings` (highest precedence, above
 
 ```bash
 # Override permission mode
-rai run --settings '{"permission_mode":"accept_all"}' "Refactor this module"
+auker run --settings '{"permission_mode":"accept_all"}' "Refactor this module"
 
 # Enable debug logging for this run
-rai run --settings '{"options":{"debug":true}}' "Debug the failing test"
+auker run --settings '{"options":{"debug":true}}' "Debug the failing test"
 ```
 
 ### Custom system prompt
@@ -320,10 +317,10 @@ Inject persona or policy instructions into the model's system prompt via `--appe
 
 ```bash
 # Persona injection
-rai run --append-system-prompt "You are a senior Rust engineer. Be terse." "Review this PR"
+auker run --append-system-prompt "You are a senior Rust engineer. Be terse." "Review this PR"
 
 # Policy enforcement
-rai run --append-system-prompt "Never modify *.env files. Always use conventional commits." "Refactor auth"
+auker run --append-system-prompt "Never modify *.env files. Always use conventional commits." "Refactor auth"
 ```
 
 ### Session management
@@ -332,18 +329,18 @@ Sessions persist between runs. Use session flags to continue conversations:
 
 ```bash
 # Create a new session (returns session ID on stderr)
-rai run --session-name "refactor-auth" "Start refactoring the auth module"
+auker run --session-name "refactor-auth" "Start refactoring the auth module"
 # # session: ses_abc123
 
 # Continue a specific session by ID
-rai run --resume ses_abc123 "Continue the refactoring"
+auker run --resume ses_abc123 "Continue the refactoring"
 
 # Continue the most recent session
-rai run --continue "Pick up where we left off"
-rai run -C "Short flag for continue"
+auker run --continue "Pick up where we left off"
+auker run -C "Short flag for continue"
 
 # List all sessions
-rai sessions
+auker sessions
 ```
 
 ### Session ID in output
@@ -358,9 +355,9 @@ Headless runs print the session ID to **stderr** before the agent output begins:
 
 Super-agents can capture the session ID from stderr for later continuation:
 ```bash
-SESSION_ID=$(rai run --session-name "ci-review" "Review this PR" 2>&1 | grep '^# session:' | awk '{print $3}')
+SESSION_ID=$(auker run --session-name "ci-review" "Review this PR" 2>&1 | grep '^# session:' | awk '{print $3}')
 # ... do other work ...
-rai run --resume "$SESSION_ID" "Apply the fix you suggested"
+auker run --resume "$SESSION_ID" "Apply the fix you suggested"
 ```
 
 ### Exit codes
@@ -370,23 +367,23 @@ rai run --resume "$SESSION_ID" "Apply the fix you suggested"
 
 ### Agent-as-a-Tool for Super-Agents
 
-RAI is designed to be invoked programmatically by a **super-agent** (another AI running in a parent process):
+Auker Dev is designed to be invoked programmatically by a **super-agent** (another AI running in a parent process):
 
 ```bash
-# Super-agent calls RAI as a sub-agent for code generation
-rai run --model "Claude Haiku 4.1" --quiet "Fix the type errors in src/auth/login.ts"
+# Super-agent calls Auker Dev as a sub-agent for code generation
+auker run --model "Claude Haiku 4.1" --quiet "Fix the type errors in src/auth/login.ts"
 
 # Super-agent pipes diff context
-git diff HEAD~1 | rai run --quiet "Review this diff for security issues"
+git diff HEAD~1 | auker run --quiet "Review this diff for security issues"
 
 # Super-agent chains multiple sessions
-SESSION=$(rai run --session-name "ci-fix" --quiet "Fix the failing tests" 2>&1 | tail -1 | awk '{print $NF}')
-rai run --resume "$SESSION" --quiet "Did that resolve the CI failure?"
+SESSION=$(auker run --session-name "ci-fix" --quiet "Fix the failing tests" 2>&1 | tail -1 | awk '{print $NF}')
+auker run --resume "$SESSION" --quiet "Did that resolve the CI failure?"
 ```
 
 ### How it works
 
-1. `rai run` starts the agent in non-interactive mode
+1. `auker run` starts the agent in non-interactive mode
 2. Interactive-only tools (question prompts) are disabled
 3. All permissions are auto-approved — no human-in-the-loop
 4. Agent output streams to stdout; session metadata to stderr
@@ -396,23 +393,17 @@ rai run --resume "$SESSION" --quiet "Did that resolve the CI failure?"
 
 In headless mode, **all permissions are auto-approved**. The agent executes autonomously.
 
-For **interactive mode** (`rai` without `run`), RAI offers fine-grained permission control:
+For **interactive mode** (`auker` without `run`), Auker Dev offers fine-grained permission control:
 
 | Mode | Behavior |
 |------|----------|
-| `Auto` (`accept_edits`) | Run ordinary work (edits, builds, tests, local git) and ask only for dangerous actions |
-| `AcceptAll` | Auto-approve everything. No prompts |
-| `Prompt` | Ask for every action |
+| Prompt each (`prompt-each`) | Ask for every action |
+| Accept edits (`accept-edits`) | Run file edits and plain filesystem commands in the workspace; ask for everything else |
+| Auto (`auto`) | Run ordinary work (edits, builds, tests, local git); ask only for dangerous actions and MCP tools |
+| Full access (`full-access`) | Approve everything. No prompts |
 
-Set via <kbd>ctrl+p</kbd> in interactive mode, or configure in `rai.json`:
-
-```json
-{
-  "options": {
-    "permission_mode": "accept_edits"
-  }
-}
-```
+Switch with <kbd>ctrl+p</kbd> in interactive mode, or start in a mode with
+`auker --permission-mode <mode>`.
 
 You can also allowlist specific tools:
 
@@ -428,7 +419,7 @@ You can also allowlist specific tools:
 
 ## Configuration
 
-RAI runs great with no configuration. Customization is stored as JSON:
+Auker Dev runs great with no configuration. Customization is stored as JSON:
 
 ```json
 {
@@ -439,21 +430,21 @@ RAI runs great with no configuration. Customization is stored as JSON:
 
 ### Priority (highest to lowest)
 
-1. `.rai.json` (hidden project config)
-2. `rai.json` (visible project config)
-3. `~/.rai/rai.json` (global config)
+1. `.auker.json` (hidden project config)
+2. `auker.json` (visible project config)
+3. `~/.auker/auker.json` (global config)
 
 Application data is stored at:
-- **Unix**: `~/.local/share/rai/`
-- **Windows**: `%LOCALAPPDATA%\rai\`
+- **Unix**: `~/.local/share/auker/`
+- **Windows**: `%LOCALAPPDATA%\auker\`
 
-You can override locations via `RAI_GLOBAL_CONFIG` and `RAI_GLOBAL_DATA`.
+You can override locations via `AUKER_GLOBAL_CONFIG` and `AUKER_GLOBAL_DATA`.
 
 ### Global context files
 
-RAI automatically includes two files for cross-project instructions:
-- `~/.rai/RAI.md` — RAI-specific rules
-- `~/.rai/AGENTS.md` — generic instructions shared with other coding tools
+Auker Dev automatically includes two files for cross-project instructions:
+- `~/.auker/AUKER.md` — Auker Dev-specific rules
+- `~/.auker/AGENTS.md` — generic instructions shared with other coding tools
 
 Customize paths:
 ```json
@@ -469,7 +460,7 @@ Customize paths:
 
 ### Ignoring files
 
-RAI respects `.gitignore` by default. Create a `.raiignore` file (same syntax as `.gitignore`) to exclude additional files from context.
+Auker Dev respects `.gitignore` by default. Create a `.aukerignore` file (same syntax as `.gitignore`) to exclude additional files from context.
 
 ### Disabling built-in tools
 
@@ -486,7 +477,7 @@ RAI respects `.gitignore` by default. Create a `.raiignore` file (same syntax as
 ```json
 {
   "options": {
-    "disabled_skills": ["rai-config"]
+    "disabled_skills": ["auker-config"]
   }
 }
 ```
@@ -495,7 +486,7 @@ RAI respects `.gitignore` by default. Create a `.raiignore` file (same syntax as
 
 ## LSP Integration
 
-RAI can use LSPs for code intelligence (diagnostics, references, completions):
+Auker Dev can use LSPs for code intelligence (diagnostics, references, completions):
 
 ```json
 {
@@ -511,13 +502,13 @@ RAI can use LSPs for code intelligence (diagnostics, references, completions):
 }
 ```
 
-RAI auto-discovers LSP servers based on project root markers (e.g., `go.mod` → gopls, `Cargo.toml` → rust-analyzer).
+Auker Dev auto-discovers LSP servers based on project root markers (e.g., `go.mod` → gopls, `Cargo.toml` → rust-analyzer).
 
 ---
 
 ## MCP Servers
 
-RAI supports Model Context Protocol (MCP) servers through `stdio`, `http`, and `sse` transports.
+Auker Dev supports Model Context Protocol (MCP) servers through `stdio`, `http`, and `sse` transports.
 
 Shell-style expansion (`$VAR`, `${VAR:-default}`, `$(command)`) works in `command`, `args`, `env`, `headers`, and `url`:
 
@@ -550,13 +541,13 @@ Shell-style expansion (`$VAR`, `${VAR:-default}`, `$(command)`) works in `comman
 }
 ```
 
-> **Security note:** `rai.json` is trusted code. Any `$(...)` in it runs at load time with your shell's privileges. Don't launch RAI in a directory whose `rai.json` you haven't reviewed.
+> **Security note:** `auker.json` is trusted code. Any `$(...)` in it runs at load time with your shell's privileges. Don't launch Auker Dev in a directory whose `auker.json` you haven't reviewed.
 
 ---
 
 ## Hooks
 
-Hooks run shell commands before tool execution. Define in `rai.json`:
+Hooks run shell commands before tool execution. Define in `auker.json`:
 
 ```json
 {
@@ -580,27 +571,27 @@ For details, see [hooks documentation](./docs/hooks/).
 
 ## Agent Skills
 
-RAI supports the [Agent Skills](https://agentskills.io) open standard. Skills are folders containing a `SKILL.md` file:
+Auker Dev supports the [Agent Skills](https://agentskills.io) open standard. Skills are folders containing a `SKILL.md` file:
 
 ```bash
 # Global skills
-mkdir -p ~/.rai/skills
+mkdir -p ~/.auker/skills
 
 # Project skills
-mkdir -p .rai/skills
+mkdir -p .auker/skills
 ```
 
-RAI discovers skills from (priority order, highest first):
+Auker Dev discovers skills from (priority order, highest first):
 
 **Global:**
-- `~/.rai/skills/`
+- `~/.auker/skills/`
 - `~/.agents/skills/`
 - `~/.claude/skills/`
 - `~/.cursor/skills/`
 - `~/.codex/skills/`
 
 **Project:**
-- `.rai/skills/`
+- `.auker/skills/`
 - `.agents/skills/`
 - `.claude/skills/`
 - `.cursor/skills/`
@@ -623,8 +614,8 @@ user-invocable: true
 ### Getting started
 
 ```bash
-mkdir -p ~/.rai/skills
-cd ~/.rai/skills
+mkdir -p ~/.auker/skills
+cd ~/.auker/skills
 git clone https://github.com/anthropics/skills.git _temp
 mv _temp/skills/* . && rm -rf _temp
 ```
@@ -636,8 +627,8 @@ mv _temp/skills/* . && rm -rf _temp
 Commands are reusable prompts discovered from:
 
 ```
-~/.rai/commands/    ← global
-.rai/commands/      ← project
+~/.auker/commands/    ← global
+.auker/commands/      ← project
 ```
 
 Create a command:
@@ -653,17 +644,17 @@ Invoke from the command palette (<kbd>ctrl+p</kbd>).
 
 ## Logging
 
-Logs are stored in `.rai/logs/rai.log` relative to the project:
+Logs are stored in `.auker/logs/auker.log` relative to the project:
 
 ```bash
 # Last 1000 lines
-rai logs
+auker logs
 
 # Last 500 lines
-rai logs --tail 500
+auker logs --tail 500
 
 # Follow in real time
-rai logs --follow
+auker logs --follow
 ```
 
 Enable debug logging:
@@ -728,7 +719,7 @@ Enable debug logging:
 
 ### Local models
 
-RAI auto-discovers models from Ollama, llama.cpp, LM Studio, LiteLLM, and OMLX:
+Auker Dev auto-discovers models from Ollama, llama.cpp, LM Studio, LiteLLM, and OMLX:
 
 ```json
 {
@@ -745,29 +736,29 @@ RAI auto-discovers models from Ollama, llama.cpp, LM Studio, LiteLLM, and OMLX:
 
 ## Provider auto-updates
 
-By default, RAI updates its provider/model catalog from [models.dev](https://models.dev). Disable with:
+By default, Auker Dev updates its provider/model catalog from [models.dev](https://models.dev). Disable with:
 
 ```json
 { "options": { "disable_provider_auto_update": true } }
 ```
 
-Or: `export RAI_DISABLE_PROVIDER_AUTO_UPDATE=1`
+Or: `export AUKER_DISABLE_PROVIDER_AUTO_UPDATE=1`
 
 Manually update:
 ```bash
-rai update-providers                # from models.dev
-rai update-providers /path/to/providers.json  # models.dev-compatible JSON
+auker update-providers                # from models.dev
+auker update-providers /path/to/providers.json  # models.dev-compatible JSON
 ```
 
 ---
 
 ## Privacy
 
-RAI does not send usage metrics or analytics to any third party. Network traffic
-goes only to your configured model providers, RAI's own services (sign-in, model
+Auker Dev does not send usage metrics or analytics to any third party. Network traffic
+goes only to your configured model providers, Auker Dev's own services (sign-in, model
 catalog, update checks) and any MCP servers, LSPs and web tools you enable.
 
-`options.disable_metrics`, `RAI_DISABLE_METRICS` and `DO_NOT_TRACK` are still
+`options.disable_metrics`, `AUKER_DISABLE_METRICS` and `DO_NOT_TRACK` are still
 accepted for backward compatibility but have no effect.
 
 ---
@@ -775,33 +766,32 @@ accepted for backward compatibility but have no effect.
 ## Shell completions
 
 ```bash
-# Bash:   source <(rai completion bash)
-# Zsh:    source <(rai completion zsh)
-# Fish:   rai completion fish | source
-# PowerShell: rai completion powershell | Out-String | Invoke-Expression
+# Bash:   source <(auker completion bash)
+# Zsh:    source <(auker completion zsh)
+# Fish:   auker completion fish | source
+# PowerShell: auker completion powershell | Out-String | Invoke-Expression
 ```
 
 ---
 
 ## Attribution
 
-By default, RAI adds attribution to Git commits and PRs. Customize:
+By default, Auker Dev adds attribution to Git commits and PRs. Customize:
 
 ```json
 {
   "options": {
     "attribution": {
-      "trailer_style": "co-authored-by",
+      "trailer_style": "assisted-by",
       "generated_with": true
     }
   }
 }
 ```
 
-- `assisted-by` — `Assisted-by: RAI:[ModelID]`
-- `co-authored-by` — `Co-Authored-By: RAI <rai@reasonary.ai>`
+- `assisted-by` — `Assisted-by: Auker Dev:[ModelID]`
 - `none` — No attribution
-- `generated_with` — `Generated with RAI` line in commits/PRs
+- `generated_with` — `Generated with Auker Dev` line in commits/PRs
 
 ---
 
