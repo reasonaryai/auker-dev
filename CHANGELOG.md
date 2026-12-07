@@ -11,6 +11,25 @@ This changelog starts at v1.0.0, the first public release. The v1.0.0 heading
 says "Unreleased" until its tag is published: replace that word with the
 publication date when the release goes out. -->
 
+## v1.0.1 — 2026-12-07
+
+### Added
+
+- **`auker uninstall` removes Auker Dev completely.** It lists everything first and asks before removing: the `auker` program, your settings, sign-in and saved keys (including the ones in the macOS Keychain or Linux Secret Service), caches, and the search tool and browser runtime it downloaded; on Windows it also takes the install folder off your PATH. `auker uninstall --dry-run` only shows the list, `--force` skips the question. Folders named `.auker` inside your projects are left alone. `auker --help` now lists the command, and `auker -help` shows the help instead of an error.
+
+### Improved
+
+- **A clearer page after you sign in.** The browser page that opens when `auker login` finishes now reads "Successfully signed in" with "Your Auker Dev account is connected." and a "Continue to Reasonary AI" button, in a larger, bolder layout.
+
+### Fixed
+
+- **No stray `^[]11;rgb:…` after you cancel.** Auker Dev asks the terminal for its background colour to pick the light or dark theme. It asked before the sign-in screen, and a terminal that answered slowly (over SSH, or while busy) had its answer left unread, so it showed up as text under the login screen or on your command line after you pressed ctrl+c. It now asks only once the main screen is about to open, and waits for the answer to finish.
+- **Reasoning no longer pops out of a combined run.** When the model thinks right before an answer that follows a "Running N shell commands" group, that reasoning is drawn inside the group instead of as a separate block between the group and the answer.
+- **More room above the "Waiting…" rows.** One empty row now separates the chat from the background status rows under it, so they no longer sit tight against the last message.
+- **Equal margins left and right.** Without the side panel, the chat, the header and the prompt box now end one column from the right edge, the same distance as from the left, instead of four. The scrollbar sits in that right margin, the way the message bars sit in the left one.
+- **The chat lines up with the prompt box.** The conversation and its header use the same left and right columns as the composer, instead of being indented differently.
+- **More room above the prompt box.** The recap, and the row with "Working" or a notice such as the knowledge-graph progress, are now one empty row away from the last chat line, like the "Waiting…" rows, instead of sitting tight against it.
+
 ## v1.0.0 — 2026-12-07
 
 First public release of Auker Dev, a terminal coding agent. The command is `auker` (`auker.exe` on Windows).
