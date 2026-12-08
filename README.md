@@ -16,6 +16,13 @@
 
 Auker Dev is an AI coding assistant that runs in your terminal. It connects to LLMs and gives them tools to read, write, and execute code — supporting multiple providers and integrating with LSPs for code intelligence.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/auker-dev-tui.gif">
+    <img src="assets/auker-dev-tui-light.gif" alt="Auker Dev running in a terminal" width="800">
+  </picture>
+</p>
+
 ---
 
 ## Features

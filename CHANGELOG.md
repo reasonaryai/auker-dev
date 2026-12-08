@@ -11,6 +11,14 @@ This changelog starts at v1.0.0, the first public release. The v1.0.0 heading
 says "Unreleased" until its tag is published: replace that word with the
 publication date when the release goes out. -->
 
+## v1.0.2 — 2026-12-08
+
+### Fixed
+
+- **Counts read correctly for one.** A count followed by a word now reads singular when it is exactly one, everywhere Auker Dev shows one. A one-line change no longer shows "Add 1 lines, Remove 1 lines", and the same goes for "Viewed 1 line", "Found 1 file", "1 background job", "1 token", "1 session", "1 turn", the "[Pasted text #1 +1 line]" placeholder, the hidden-lines notices, the sidebar counts, the permission and rewind dialogs, and the messages printed by `auker doctor`, `auker trust` and the other commands. The "(s)" hedges in those messages are gone too.
+- **Glob and list rows count entries, and written files count their last line.** A Glob or List row counted the scope and coverage notes the tool prints before its results ("Found 3 files" for one file), and a written file whose last line had no closing newline read "Add 0 lines". Both now show the real count.
+- **Thinking no longer sits outside a "Ran … commands" line.** Thinking that came right after a group of read, search or shell calls was shown as its own "Thought · N lines" line before the next edit or answer. It is now part of that group and shows when you open it; thinking that is still streaming keeps its own live line until it finishes.
+
 ## v1.0.1 — 2026-12-07
 
 ### Added

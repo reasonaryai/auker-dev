@@ -16,6 +16,13 @@
 
 Auker Dev hỗ trợ nhiều nhà cung cấp model, duy trì ngữ cảnh theo phiên làm việc và tích hợp LSP để phân tích code.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/auker-dev-tui.gif">
+    <img src="assets/auker-dev-tui-light.gif" alt="Auker Dev chạy trong terminal" width="800">
+  </picture>
+</p>
+
 ## Tính năng
 
 - **Nhiều model:** chọn model trong danh mục hoặc thêm API tương thích OpenAI/Anthropic.
