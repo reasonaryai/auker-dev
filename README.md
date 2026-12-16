@@ -684,12 +684,13 @@ Enable debug logging:
       "api_key": "$DEEPSEEK_API_KEY",
       "models": [
         {
-          "id": "deepseek-chat",
-          "name": "Deepseek V3",
-          "cost_per_1m_in": 0.27,
-          "cost_per_1m_out": 1.1,
-          "cost_per_1m_in_cached": 0.07,
-          "context_window": 64000,
+          "id": "deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash",
+          "cost_per_1m_in": 0.15,
+          "cost_per_1m_out": 0.6,
+          "cost_per_1m_in_cached": 0.003,
+          "cost_per_1m_out_cached": 0,
+          "context_window": 1048576,
           "default_max_tokens": 5000
         }
       ]
@@ -697,6 +698,12 @@ Enable debug logging:
   }
 }
 ```
+
+Cache prices follow one convention everywhere: `cost_per_1m_in_cached` is the
+cache-**read** price and `cost_per_1m_out_cached` the cache-**write** price, in
+USD per million tokens (the names are historical; some other tools use the
+opposite order, so do not paste their numbers unchanged). Use `0` for a price the
+provider does not charge.
 
 ### Anthropic-compatible
 
@@ -713,6 +720,8 @@ Enable debug logging:
           "name": "Claude Sonnet 4",
           "cost_per_1m_in": 3,
           "cost_per_1m_out": 15,
+          "cost_per_1m_in_cached": 0.3,
+          "cost_per_1m_out_cached": 3.75,
           "context_window": 200000,
           "default_max_tokens": 50000,
           "can_reason": true,
