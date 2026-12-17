@@ -11,6 +11,35 @@ This changelog starts at v1.0.0, the first public release. The v1.0.0 heading
 says "Unreleased" until its tag is published: replace that word with the
 publication date when the release goes out. -->
 
+## v1.0.4 — 2026-12-17
+
+### Changed
+
+- **More working verbs.** The working line picks from 186 verbs, from `Accomplishing` to `Zigzagging`, instead of 32.
+- **The transcript starts at the top.** The chat screen has no top margin and the pinned prompt sits on the first row, as in Claude Code, instead of two rows down.
+- **Table rules are a step brighter.** They sit between the dimmest rule and the muted text, so the grid reads without competing with the cells.
+- **Development builds use the production model API.** A build made with plain `go build` or `task build` now calls `auker.reasonary.ai/v1` and opens the key page at `auker.reasonary.ai/keys`, like a release build, instead of `auker-dev.reasonary.ai`. Sign-in stays on the development hosts. The separate API base on `server.reasonary.ai` is gone: chat configurations without a base URL now call `auker.reasonary.ai/v1` too, `auker build-info` no longer prints an `api` line, and the unused `REASONARY_AI_URL` override and the device sign-in code that pointed there are removed.
+
+### Improved
+
+- **The first interface reaches your browser in minutes.** A page a design worker opens for you is now served from a local live-reload address (127.0.0.1 only, a random token in the path, the project folder only) instead of `file://`: it reloads by itself whenever a file it loaded changes, so the page you opened early fills in as the workers write. If the server cannot start, the `file://` address opens as before.
+- **Design research is a short pass on the interface.** The research worker makes one search, reads the first three results from different sites side by side with `fetch` `extract: "design"`, reads nothing else (no guides or standards: the design skill carries those rules) and writes its document once in a short format. A `design-research` run may make at most 2 searches and 6 page reads; a call past that is refused. Three design extractions run at once, and their default time limit is 45 seconds, counted from when a browser is free. On the same brief, research took 1.9 minutes instead of 5.5.
+- **The design shows the real interface first.** The design stages are now: brief and screen map, direction and system, the first screen (opened the moment it renders), the other screens, and last the specification for the build with grayscale wireframes drawn from the finished screens. A UI/UX phase may be split: the first worker builds the system and the first screen, design workers for separate groups of screens run side by side, and the first worker closes the phase; you are asked to review when the whole phase is done.
+- **Photographs are chosen before they are downloaded.** A design worker picks a photograph from its description, skips one with no description, downloads each one once and frames it in CSS instead of downloading again to crop.
+
+- **A design worker checks its page in the browser sooner.** Server workers of Agentic Auker now get `browser_open`, `browser_screenshot`, `browser_resize` and `browser_evaluate` as their own functions instead of finding them first through `tools_list` and calling them through `workspace`; on the creamhouse run a worker had used up its steps before it could open the page it wrote. A main agent's tools are unchanged.
+
+See `docs/FIRST_UI_FAST.md`.
+
+### Fixed
+
+- **The interface uses Auker Dev's own words again.** The mode line counts "background jobs" (it said "shells" or "background tasks"), the finished-job row reads "Background job … finished", the todo list counts "todos" (not "tasks"), the tips and the ctrl+t help say "todos" and "Bash command", the `!` placeholder reads "Run a Bash command", the rows of messages sent during a turn no longer say "Queued" (Tab is the queue key) and the placeholder that pulls them back says "messages not yet delivered", and the large-session hint asks "new topic?".
+- **Auker no longer tints the terminal background.** A missing `options.tui.transparent` was read as off, so the theme's background (`#201f26`) was written to the terminal itself, and a terminal that keeps that color after Auker exits stayed tinted. An unset option now means transparent, as documented, and a transparent start resets a background left by an earlier run.
+- **The composer stays at the bottom while you scroll fast.** Switching between click and motion mouse reporting turned reporting off for an instant; a wheel event in that gap scrolled iTerm2's own scrollback, so the composer appeared above the transcript until the next switch. The new mode now replaces the old one without the reset.
+- **Questions reach you with fewer failed attempts.** The `question` tool's description no longer calls a question "flat", which led models to put a choice's `id` and `recommended` on the question itself; it now says choices are nested in `choices` and that a question's `label` is not a choice's. A refused call lists every problem in the batch at once, with the keys that arrived and, once, a valid example, and names choice fields placed on a question or a choice sent as a question. A tab label wider than 20 columns is shortened instead of refused. `options` is still accepted but no longer offered beside `choices`. A `questions` value sent as a string that also holds the keys after it (`confirm_title`, `confirm_description`, the closing brace) is read instead of refused; on DeepSeek V4.1 Flash through CheaperInference this took first-call success from 15 of 24 runs to 24 of 24.
+- **A question no longer opens over a message you are typing.** It waits until you send or clear the draft, as in Claude Code, and your draft is kept as you left it.
+- **A question never shows garbled letters.** A question whose text arrives as UTF-8 read back as Windows-1252 ("Ä‘á»•i" for "đổi") is sent back to the model, which asks again with the letters written as themselves; you never see the garbled version. The check works for any language and leaves clean text, curly quotes and symbols such as "©" alone.
+
 ## v1.0.3 — 2026-12-16
 
 ### Added
