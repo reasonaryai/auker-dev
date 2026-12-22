@@ -123,7 +123,7 @@ For Chat Completions, Auker Dev maps the local alias `auker` to the API's model 
 
 The key is saved through the same global configuration flow as other API-key
 providers. Subsequent launches reuse it. Selecting `auker-1.0` activates
-**Reasonary Agent (RA)** mode in place of Auto; `Shift+Tab` and `/modes` switch between RA and Plan.
+**Reasonary Agent (RA)** mode in place of Auto; `Shift+Tab` and `/mode` switch between RA and Plan.
 
 ### Headless commands
 

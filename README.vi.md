@@ -106,7 +106,7 @@ Với Chat Completions, alias `auker` được ánh xạ sang model ID `auker-1.
 4. Quay lại Auker Dev, dán key vào ô nhập có che ký tự. Nhấn **Enter** để kiểm tra key, rồi nhấn **Enter** lần nữa để lưu và chọn model. Nếu trình duyệt không mở được, mở thủ công URL hiển thị trong bảng nhập key.
 
 Key được lưu qua cấu hình toàn cục như các provider dùng API key khác và được dùng lại ở những lần mở sau.
-Chọn `auker-1.0` sẽ kích hoạt mode **Reasonary Agent (RA)** thay cho Auto; `Shift+Tab` và `/modes` chuyển giữa RA và Plan.
+Chọn `auker-1.0` sẽ kích hoạt mode **Reasonary Agent (RA)** thay cho Auto; `Shift+Tab` và `/mode` chuyển giữa RA và Plan.
 
 ### Chạy headless command
 
