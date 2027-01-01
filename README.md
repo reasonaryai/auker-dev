@@ -93,6 +93,23 @@ On first run, Auker Dev walks you through provider setup. Press <kbd>alt+m</kbd>
 
 ---
 
+## Use it in your editor
+
+- **VS Code, Grok Build (formerly Cursor), Trae, Windsurf, VSCodium:** install the **Auker Dev** extension.
+- **JetBrains IDEs, 2023.3 or newer:** install the **Auker Dev** plugin.
+- **Zed:** add this to `settings.json`:
+
+  ```json
+  {
+    "agent_servers": {
+      "Auker Dev": { "type": "custom", "command": "auker", "args": ["acp"] }
+    }
+  }
+  ```
+
+Any other editor that supports the [Agent Client Protocol](https://agentclientprotocol.com)
+can run `auker acp`. Chats, models and settings are shared with the terminal.
+
 ## Reasonary AI: Auker and API keys
 
 Create an API key at [Reasonary AI keys](https://auker.reasonary.ai/keys)
@@ -328,6 +345,20 @@ auker run --append-system-prompt "You are a senior Rust engineer. Be terse." "Re
 
 # Policy enforcement
 auker run --append-system-prompt "Never modify *.env files. Always use conventional commits." "Refactor auth"
+```
+
+### Testing mobile apps
+
+In a project with an iOS or Android app, Auker Dev builds it, opens it on an iOS
+Simulator or Android Emulator, taps and types, reads its log and crash reports,
+fixes the code and checks again. Ask for the change and add "check it on the
+simulator". It works with Xcode, Gradle, Flutter, React Native, Expo and Kotlin
+Multiplatform projects.
+
+```bash
+auker mobile doctor          # What is ready on this computer, and what is missing
+auker mobile setup ios       # Install the iOS Simulator runtime, after asking you
+auker mobile setup android   # Install the Android emulator, after asking you
 ```
 
 ### Session management

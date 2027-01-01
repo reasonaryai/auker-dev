@@ -363,6 +363,20 @@ LSP cung cấp chẩn đoán lỗi, tham chiếu và gợi ý code:
 
 Auker Dev tự tìm LSP theo dấu hiệu ở thư mục gốc project, ví dụ `go.mod` cho gopls và `Cargo.toml` cho rust-analyzer.
 
+## Kiểm thử ứng dụng di động
+
+Trong dự án có ứng dụng iOS hoặc Android, Auker Dev tự build, mở ứng dụng trên
+iOS Simulator hoặc Android Emulator, chạm và gõ như người dùng, đọc log và báo
+cáo crash, sửa code rồi kiểm tra lại. Bạn chỉ cần nêu yêu cầu và thêm "kiểm tra
+trên simulator". Tính năng này dùng được với dự án Xcode, Gradle, Flutter, React
+Native, Expo và Kotlin Multiplatform.
+
+```bash
+auker mobile doctor          # Máy đã có gì và còn thiếu gì
+auker mobile setup ios       # Cài iOS Simulator runtime, có hỏi trước
+auker mobile setup android   # Cài Android Emulator, có hỏi trước
+```
+
 ## MCP Servers
 
 Auker Dev hỗ trợ Model Context Protocol qua `stdio`, `http` và `sse`.
